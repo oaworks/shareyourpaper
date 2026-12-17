@@ -318,12 +318,12 @@ _oaw = function(opts) {
     if (this.api) {
       // tidy up legacy domain names for simplifying use with legacy sites that have not had their config changed yet
       this.api = this.api.replace('/service/oab', '');
-      this.api = this.api.replace('dev.api.cottagelabs.com', 'beta.oa.works');
-      this.api = this.api.replace('api.cottagelabs.com', 'beta.oa.works');
-      this.api = this.api.replace('api.openaccessbutton.org', 'beta.oa.works');
+      this.api = this.api.replace('dev.api.cottagelabs.com', 'api.oaworks.dev');
+      this.api = this.api.replace('api.cottagelabs.com', 'api.oaworks.dev');
+      this.api = this.api.replace('api.openaccessbutton.org', 'api.oaworks.dev');
     }
     if (this.api == null) { // default API URL to contact
-      this.api = window.location.host.includes('dev.') ? 'https://beta.oa.works' : 'https://api.oa.works';
+      this.api = window.location.host.includes('dev.') ? 'https://api.oaworks.dev' : 'https://api.oa.works';
     }
     if (this.plugin == null) {
       this.plugin = 'instantill'; // has to be defined at startup, as either instantill or shareyourpaper
@@ -1608,7 +1608,7 @@ _oaw.prototype.configure = function(key, val, build, preview) {
       }
     } catch (err) {}
     if (this.remote !== false && this.uid && this.uid !== 'anonymous' && JSON.stringify(this.config) === '{}') { // should a remote call always be made to check for superseded config if one is not provided at startup?
-      _OA.jx((this.api.includes('beta.oa.works') ? 'https://dev.api.cottagelabs.com/service/oab' : 'https://api.openaccessbutton.org') + '/' + (this.plugin === 'instantill' ? 'ill' : 'deposit') + '/config?uid=' + this.uid, undefined, (res) => {
+      _OA.jx((this.api.includes('api.oaworks.dev') ? 'https://dev.api.cottagelabs.com/service/oab' : 'https://api.openaccessbutton.org') + '/' + (this.plugin === 'instantill' ? 'ill' : 'deposit') + '/config?uid=' + this.uid, undefined, (res) => {
         console.log('Config retrieved from API');
         return this.configure(res);
       });
