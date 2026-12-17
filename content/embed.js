@@ -321,6 +321,7 @@ _oaw = function(opts) {
       this.api = this.api.replace('dev.api.cottagelabs.com', 'api.oaworks.dev');
       this.api = this.api.replace('api.cottagelabs.com', 'api.oaworks.dev');
       this.api = this.api.replace('api.openaccessbutton.org', 'api.oaworks.dev');
+      this.api = this.api.replace('beta.oa.works', 'api.oaworks.dev');
     }
     if (this.api == null) { // default API URL to contact
       this.api = window.location.host.includes('dev.') ? 'https://api.oaworks.dev' : 'https://api.oa.works';
